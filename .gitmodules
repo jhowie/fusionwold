@@ -4,3 +4,6 @@
 [submodule "libb64"]
 	path = libb64
 	url = https://github.com/jhowie/libb64.git
+[submodule "wol"]
+	path = wol
+	url = https://github.com/jhowie/wol.git
