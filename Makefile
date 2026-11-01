@@ -30,10 +30,14 @@ install: all
 
 clean:
 	rm -rf obj
+	make -C libb64 clean
+	make -C lyparseJSON clean
 
 install: all
 
 $(OBJDIR)/vmfusionwold: $(OBJDIR)/main.o $(OBJDIR)/vmprod_fusion.o
+	make -C libb64
+	make -C lyparseJSON
 	cc -o $(OBJDIR)/vmfusionwold $(CFLAGS) $(LDFLAGS) $(OBJDIR)/main.o $(OBJDIR)/vmprod_fusion.o
 
 $(OBJDIR):

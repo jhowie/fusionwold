@@ -58,7 +58,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 # include <netinet/if_ether.h>
 # include <netdb.h>
 
-# include "../wol.h"
+# include "wol/wol.h"
 # include "vmprod.h"
 
 int             main (int argc, char *argv []);
