@@ -445,6 +445,10 @@ bool vmprod_initialize (const char *vmserverurl, const char* credentials, const 
                 return false;
         }
 
+        // Set curl debugging if the user specified verbose output
+
+        curl_easy_setopt (vmrestserver, CURLOPT_VERBOSE, (verbose ? 1 : 0));
+
         // Set the authentication options. First we specify basic
         // authentication
 
@@ -1084,6 +1088,7 @@ bool vmprod_processwol (const char *vmserverurl, const char *ethernetstr, bool v
                         // Set the structure we use to hold response data
 
                         memset (&vmserver_response, 0, sizeof (vmserver_response));
+                        curlresult = curl_easy_setopt (vmrestserver, CURLOPT_WRITEDATA, (void *) &vmserver_response);
                         if (curlresult != CURLE_OK) {
                                 // An error occurred, and we could not specify
                                 // data we want to send to the API
